@@ -1,0 +1,2894 @@
+[
+  {
+    "question": "Специальным образом организованное хранение информационных ресурсов (совокупность файлов в виде интегрированной системы, обеспечивающей удобное взаимодействие между ними и быстрый доступ к данным",
+    "answers": [
+      "база данных (БД)",
+      "система управления базой данных (СУБД)",
+      "банк данных (БнД)",
+      "файл",
+      "запись"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Элементарная единица логической организации данных, которая соответствует неделимой единице информации – реквизиту",
+    "answers": [
+      "поле",
+      "файл",
+      "запись",
+      "тип",
+      "ключ"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Совокупность логически связанных (данных) полей. Экземпляр записи – отдельная реализация записи, содержащая конкретные значения ее полей",
+    "answers": [
+      "запись",
+      "тип",
+      "ключ",
+      "поле",
+      "файл"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Отличительная черта БД?",
+    "answers": [
+      "хранение данных с их описаниями",
+      "жесткая привязка данных к программам",
+      "файловая структура",
+      "избыточность информации",
+      "физическое описание данных"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Комплекс языковых и программных средств, предназначенный для создания, ведения и совместного использования БД многими пользователями",
+    "answers": [
+      "СУБД",
+      "БнД",
+      "БД",
+      "ЭС",
+      "ИС"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Эта функция включает обеспечение необходимых структур внешней памяти как для хранения данных, непосредственно составляющих БД, так и для хранения служебной информации, например, для хранения информации о структуре БД",
+    "answers": [
+      "непосредственное управление данными во внешней памяти",
+      "управление буферами оперативной памяти",
+      "управление транзакциями",
+      "журнализация",
+      "поддержка языков БД"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Дана таблица, созданная с помощью SQL-выражения: Какие запросы позволят добавить запись в эту таблицу?",
+    "answers": [
+      "INSERT INTO students(id, first_name, last_name) VALUES (1, 'Name', 'Surname')",
+      "INSERT INTO students(id, first_name) VALUES (2, 'Name')",
+      "INSERT INTO students VALUES (3, 'Name', null, NULL)",
+      "INSERT INTO students VALUES (4, NULL, 'Surname', NULL)",
+      "INSERT INTO students(id, first_name) VALUES (2, 'Name',NULL)"
+    ],
+    "question_images": [
+      "image1.png"
+    ],
+    "answer_images": []
+  },
+  {
+    "question": "Сколько строк может быть удалено из таблицы с помощью валидного DELETE выражения (выберите наиболее точный вариант ответа)?",
+    "answers": [
+      "0 и более",
+      "0",
+      "1",
+      "1 и более",
+      "все строки"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Отличаются ли в SQL операторы AND и &(амперсанд)?",
+    "answers": [
+      "AND имеет более низкий приоритет по сравнению с &",
+      "Приоритет AND выше, чем приоритет &",
+      "Оператор & не поддерживается стандартом SQL",
+      "Между ними нет отличий",
+      "Отличия зависят от СУБД где выполняется SQL команда"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Укажите все запросы, которые эквивалентны следующему:",
+    "answers": [
+      "select * from numbers where textvalue like 'one'",
+      "select * from numbers where textvalue like one",
+      "select * from numbers where textvalue like 'one%'",
+      "select * from numbers where textvalue like '%one%'",
+      "select * from numbers where textvalue like '%one'"
+    ],
+    "question_images": [
+      "image2.png"
+    ],
+    "answer_images": []
+  },
+  {
+    "question": "В базе данных имеется таблица Employees, содержащая столбец AutoNum (строковый тип данных - гос.номер автомобиля сотрудника). В столбце AutoNum содержатся цифробуквенные значения, например 'A338МВ38' Вы хотите найти сотрудника, у которого две первые цифры номера (т.е 2-й и 3-й символы) равны '74'. Какое условие в запросе SELECT вы используете?",
+    "answers": [
+      "WHERE AutoNum LIKE ‘_74%’",
+      "WHERE AutoNum [2,2] = ‘74’",
+      "WHERE AutoNum LIKE ‘%74%’",
+      "WHERE LEFT (AutoNum, 2,2) = ‘74’",
+      "WHERE AutoNum LIKE ‘_74’"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Дана пустая таблица, созданная с помощью выражения: create table simple_tab (col1 varchar primary key). Какие из перечисленных запросов отработают корректно?",
+    "answers": [
+      "insert into simple_tab ( col1 ) values ( 'bb' )",
+      "insert into simple_tab values ( 'a\\'a' )",
+      "insert into simple_tab values ( null )",
+      "insert  simple_tab values ( 'aa' )",
+      "insert into simple_tab values ( aa)"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Дана пустая таблица publisher с колонками id и name. На id стоит автоинкремент, а name имеет тип varchar(40). Какие из следующих запросов корректно отработают:",
+    "answers": [
+      "insert into publisher (name) values ('OREILLY')",
+      "insert into publisher (name) values ('O’,’ Reilly')",
+      "insert publisher (name) values ('O-Reilly')",
+      "insert into publisher (name) values ('O'Reilly')",
+      "insert into publisher  ('OReilly')"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Дана таблица Persons, содержащая строковое поле LastName (Фамилия). С помощью какого запроса можно поместить значение 'Perez' в поле LastName таблицы Persons?",
+    "answers": [
+      "INSERT INTO Persons (LastName) VALUES ('Perez')",
+      "INSERT INTO Persons ('Perez') INTO LastName",
+      "INSERT INTO Persons VALUE ('Perez')",
+      "INSERT ('Perez') INTO Persons (LastName)",
+      "INSERT Persons VALUE ('Perez')"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Даны следующие таблицы: . Name имеет тип char(10), а Age - number(10). Выберите некорректный insert запрос",
+    "answers": [
+      "INSERT INTO ANIMALS (11, 'Kay')",
+      "INSERT INTO ANIMALS (Age, Name) VALUES(1,'Pam')",
+      "INSERT INTO ANIMALS VALUES (‘KLEO’, 3)",
+      "INSERT INTO ANIMALS SELECT * FROM CATS",
+      "INSERT INTO ANIMALS (Age, Name) SELECT Age, Name FROM CATS"
+    ],
+    "question_images": [
+      "image3.png"
+    ],
+    "answer_images": []
+  },
+  {
+    "question": "Даны две таблицы: офисы (offices) и города (cities), в которых эти офисы расположены. Таблицы связаны по city_id. На текущий момент в таблицах есть следующие данные: Какие из запросов в результате вернут 3 строки?",
+    "answers": [
+      "select offices.name, cities.name from offices right outer join cities on offices.city_id=cities.city_id",
+      "select offices.name, cities.name from offices cross join cities",
+      "select offices.name, cities.name from offices full outer join cities on offices.city_id=cities.city_id",
+      "select offices.name, cities.name from offices inner join cities on offices.city_id=cities.city_id",
+      "select offices.name, cities.name from offices"
+    ],
+    "question_images": [
+      "image4.png"
+    ],
+    "answer_images": []
+  },
+  {
+    "question": "Дана таблица Clients . После обновления таблицы: UPDATE Clients SET Summa = Summa + 700. Какой будет результат выполнения запроса SELECT AVG(Summa) FROM Clients ?",
+    "answers": [
+      "2700",
+      "2000",
+      "3000",
+      "Запрос завершится ошибкой из-за присутствия NULL",
+      "UNKNOWN"
+    ],
+    "question_images": [
+      "image5.png"
+    ],
+    "answer_images": []
+  },
+  {
+    "question": "Какое ключевое слово используется для изменения объектов базы данных?",
+    "answers": [
+      "ALTER",
+      "CHANGE",
+      "VARY",
+      "MODIFY",
+      "INTERCHANGE"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Дана таблица Persons: . Каков будет результат выполнения следующего запроса: SELECT AVG (Age) FROM Persons?",
+    "answers": [
+      "100",
+      "75",
+      "Запрос не выполнится (завершится ошибкой), поскольку присутствует NULL",
+      "UNKNOWN, поскольку присутствует NULL",
+      "150"
+    ],
+    "question_images": [
+      "image6.png"
+    ],
+    "answer_images": []
+  },
+  {
+    "question": "Имеется таблица Women. Сколько строк вернет запрос ?",
+    "answers": [
+      "4",
+      "Запрос содержит ошибку и не выполнится",
+      "0",
+      "1",
+      "3"
+    ],
+    "question_images": [
+      "image7.png",
+      "image8.png"
+    ],
+    "answer_images": []
+  },
+  {
+    "question": "Ниже представлены 2 столбца таблицы Elements Сколько строк вернет запрос: ?",
+    "answers": [
+      "0",
+      "Запрос содержит ошибку и не выполнится",
+      "1",
+      "3",
+      "4"
+    ],
+    "question_images": [
+      "image9.png",
+      "image10.png"
+    ],
+    "answer_images": []
+  },
+  {
+    "question": "Дана таблица cars со столбцом color: . Каким будет результат следующего запроса: SELECT COUNT(DISTINCT color) FROM cars?",
+    "answers": [
+      "2",
+      "red",
+      "blue",
+      "null",
+      "3"
+    ],
+    "question_images": [
+      "image11.png"
+    ],
+    "answer_images": []
+  },
+  {
+    "question": "С помощью какого update-запроса можно обновить значения более чем одной колонки?",
+    "answers": [
+      "UPDATE table_name SET col1_name = 'col1val', col2_name = 'col2val'",
+      "UPDATE table_name SET col1_name = 'col1val' SET col2_name = 'col2val'",
+      "Одним запросом можно обновить не более одной колонки",
+      "UPDATE table_name SET col1_name = 'col1val' and SET col2_name = 'col2val'",
+      "UPDATE table_name SET col1_name = 'col1val' and SET col2_name = 'col3val'"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Для чего применяются индексы в БД?",
+    "answers": [
+      "для ускорения доступа к данным",
+      "для отката изменений",
+      "для успешного завершения транзакций",
+      "они не приминяются",
+      "для объединения таблиц"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Какими запросами можно получить все поля и записи таблицы Employers",
+    "answers": [
+      "SELECT * FROM Employers",
+      "SELECT *.Employers",
+      "SELECT Employers",
+      "SELECT [all] FROM Employers",
+      "SELECT * Employers"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Чему эквивалентен следующий запрос: SELECT * FROM product WHERE price BETWEEN 100 AND 200",
+    "answers": [
+      "SELECT * FROM product WHERE price >= 100 AND price <= 200",
+      "SELECT * FROM product WHERE price > 100 OR price < 200",
+      "SELECT * FROM product WHERE price <= 100 OR price >= 200",
+      "SELECT * FROM product WHERE price < 100 OR price > 200",
+      "SELECT * FROM product WHERE price > 100 AND price < 200"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Дана пустая таблица, созданная с помощью выражения: create table simple_tab (col1 varchar primary key) Какие из перечисленных запросов отработают корректно:",
+    "answers": [
+      "insert into simple_tab ( col1 ) values ( 'bb' )",
+      "insert into simple_tab values ( null )",
+      "insert into simple_tab values ( aa )",
+      "insert into simple_tab values ( 'a\\'a' )",
+      "insert into simple_tab values ( 0)"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Выберите верный синтаксис DELETE выражений",
+    "answers": [
+      "DELETE FROM WHERE",
+      "DELETE FROM ORDER BY",
+      "DELETE WHERE",
+      "DELETE FROM HAVING",
+      "DELETE INTO"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Какой знак в запросах с использованием LIKE соответствует произвольному количеству символов в строке?",
+    "answers": [
+      "%",
+      "_",
+      "|",
+      "/",
+      "*"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Какая ошибка в этом запросе?",
+    "answers": [
+      "Следует использовать знак (=) для подзапроса",
+      "Вы не можете использовать подзапрос для SET внутри оператора UPDATE",
+      "Вы не можете использовать арифметические операторы для функции SUM() (например SUM(qty * price))",
+      "Ключевое слово BETWEEN нельзя использовать для символов или дат",
+      "Не указан список полей для обновления"
+    ],
+    "question_images": [
+      "image12.png"
+    ],
+    "answer_images": []
+  },
+  {
+    "question": "Что верно о следующем SQL выражении: CREATE TABLE persons AS SELECT name, surname FROM person?",
+    "answers": [
+      "Это выражение создаст таблицу persons с колонками name и surname и соответствующими данными из таблицы person",
+      "Выражение составлено неверно",
+      "Это выражение создаст пустую таблицу persons с колонками name и surname",
+      "Это выражение создаст таблицу persons с колонками name и surname, соответствующими данными из таблицы person, а так же индексами, как у таблицы person",
+      "Это выражение создаст пустую таблицу persons с колонками как в таблице person"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Дана таблица, созданная с помощью SQL-выражения: . Какие запросы позволят добавить запись в эту таблицу?",
+    "answers": [
+      "INSERT INTO students(id, first_name, last_name) VALUES (1, 'Name', 'Surname')",
+      "INSERT INTO students VALUES (4, NULL, 'Surname', NULL)",
+      "INSERT INTO students VALUES (3, 'Name', null, NULL)",
+      "INSERT INTO students(id, first_name) VALUES (2, 'Name')"
+    ],
+    "question_images": [
+      "image13.png"
+    ],
+    "answer_images": []
+  },
+  {
+    "question": "Какое ключевое слово используется для фильтрации значений, полученных в результате применения агрегирующих функций в результатах запроса с использованием GROUP BY?",
+    "answers": [
+      "HAVING",
+      "WHERE",
+      "И WHERE, и HAVING",
+      "Ни одно из перечисленных",
+      "select",
+      "filter"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Дана пустая таблица, созданная с помощью выражения: create table simple_tab (col1 varchar primary key). Какие из перечисленных запросов отработают корректно?",
+    "answers": [
+      "insert into simple_tab ( col1 ) values ( 'bb' )",
+      "insert into simple_tab values ( aa )",
+      "insert into simple_tab values ( null )",
+      "insert into simple_tab values ( 'a\\'a' )",
+      "insert into simple ( col1 ) values ( 'bb' )"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Дана пустая таблица, созданная с помощью выражения: create table simple_tab (col1 char unique). Какие из перечисленных запросов успешно выполнятся?",
+    "answers": [
+      "insert into simple_tab values ( 'a' )",
+      "insert into simple_tab values ( null )",
+      "insert into simple_tab values ( '''' )",
+      "insert into simple_tab values ( 4 )",
+      "insert  simple_tab values ( ''c'' )"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Что делает опция ESCAPE в следующем выражении SQL: SELECT ProductName, ProductCode FROM Products LIKE 'GA_00_A' ESCAPE 'A';?",
+    "answers": [
+      "Позволяет интерпретировать символ подчеркивания в строке как обычный символ, если он стоит после 'A'",
+      "Позволяет исключить из выборки значения, в которых встречается символ 'A'",
+      "Позволяет исключить из выборки значения, в которых третий и шестой символы 'A'",
+      "Позволяет интерпретировать символ подчеркивания в строке как обычный символ, если он стоит перед 'A'",
+      "В SQL такой опции нет"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Какие из следующих ключевых слов SQL могут быть использованы для выполнения CRUD (Create, Read, Update, Delete) операций над данными?",
+    "answers": [
+      "DELETE, INSERT, UPDATE,  SELECT",
+      "COMMIT  ALTER",
+      "DROP CREATE",
+      "TRUNCATE",
+      "SELECT"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Есть таблица People со следующими записями: . Сколько записей возвратит такой запрос: ?",
+    "answers": [
+      "1",
+      "Запрос не выполнится, так как содержит ошибку",
+      "3",
+      "0",
+      "4"
+    ],
+    "question_images": [
+      "image14.png",
+      "image15.png"
+    ],
+    "answer_images": []
+  },
+  {
+    "question": "Укажите корректные команды INSERT из перечисленных:",
+    "answers": [
+      "INSERT INTO students (id, first_name, last_name) VALUES (100, 'Kim', 'Matheson')",
+      "INSERT INTO students (id, first_name, last_name) SELECT id, first_name FROM new_students WHERE last_name IS NULL",
+      "INSERT INTO students SELECT VALUES (95, 'Bill', 'Enzo')",
+      "INSERT INTO students (id, first_name, last_name)",
+      "INSERT INTO students (id, first_name, last_name) (118, 'Ellen', 'Moran')"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Какие из следующих ключевых слов используются в конструкции order by (выберите все подходящие варианты)?",
+    "answers": [
+      "asc, desc",
+      "abs",
+      "having",
+      "dasc",
+      "abc"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Дана таблица Friends со следующими записями: . Сколько записей будет удалено в результате выполнения выражения: DELETE FROM Friends WHERE AGE = NULL ?",
+    "answers": [
+      "0",
+      "2",
+      "5",
+      "1",
+      "10"
+    ],
+    "question_images": [
+      "image16.png"
+    ],
+    "answer_images": []
+  },
+  {
+    "question": "С помощью какого запроса можно удалить все записи из таблицы A?",
+    "answers": [
+      "delete from A",
+      "delete A",
+      "delete table A",
+      "Delete",
+      "Ни один из вышеперечисленных"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Какое ключевое слово запрещено использовать совместно с оператором ROLLUP?",
+    "answers": [
+      "ORDER BY",
+      "HAVING",
+      "GROUP BY",
+      "LIMIT",
+      "WHERE"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Инструкция языка SQL - ORDER BY определяет:",
+    "answers": [
+      "порядок сортировки результатов",
+      "порядок выборки данных",
+      "порядок сортировки полей при выборке",
+      "группировка полей",
+      "ничего из вышеперечисленного"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Какова функция команды GRANT в SQL?",
+    "answers": [
+      "Передача прав для выполнения определенных действий над таблицей",
+      "Для смены пароля и логина пользователей",
+      "Оставить все изменения в БД, до тех пор пока не закончится старая транзакция и не начнется новая",
+      "Отмечает начало блока в котором описаны команды другого языка",
+      "Для удаления схемы данных"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Имеется таблица Students . Каков будет результат следующего запроса: ?",
+    "answers": [
+      "Запрос содержит ошибку в синтаксисе и не выполнится",
+      "100",
+      "200",
+      "250",
+      "Запрос не выполнится из-за наличия значения NULL"
+    ],
+    "question_images": [
+      "image17.png",
+      "image18.png"
+    ],
+    "answer_images": []
+  },
+  {
+    "question": "Выберите команду для создания таблиц",
+    "answers": [
+      "CREATE TABLE",
+      "SELECT",
+      "ALTER TABLE",
+      "DROP TABLE",
+      "CREATE VIEW"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Выберите команду для выборки данных из таблиц",
+    "answers": [
+      "SELECT",
+      "ALTER",
+      "CREATE",
+      "DROP",
+      "DELETE"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Команда вставки данных",
+    "answers": [
+      "INSERT INTO",
+      "DROP TABLE",
+      "DELETE FROM TABLE",
+      "SELECT",
+      "CREATE VIEW"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "ORDER BY – Это",
+    "answers": [
+      "Сортировка данных",
+      "Группировка данных",
+      "Вставка данных",
+      "Условие выборки",
+      "Запрос на выдачу данных"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "GROUP BY – ЭТО",
+    "answers": [
+      "Группировка данных",
+      "Сортировка данных",
+      "Выборка данных",
+      "Удаление данных из таблиц",
+      "Удаление таблиц"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Запрос на выборку всех данных из таблицы EMP имеющей 2 столбца",
+    "answers": [
+      "SELECT * FROM EMP",
+      "SELECT KOD FROM EMP WHERE KOD=1",
+      "SELECT FROM EMP",
+      "DELETE FROM (SELECT * FROM EMP)",
+      "INSERT INTO EMP VALUES(1, NULL)"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Что произойдет в результате выполнения INSERT INTO EMP VALUES(12)",
+    "answers": [
+      "Запрос вставит данные в таблицу emp",
+      "Произойдет ошибка так как не хватает раздела",
+      "Произойдет удаление данных из таблицы emp",
+      "UNKNOWN",
+      "Произойдет ошибка NullRefferentException"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Какой из приведенных типов данных не используется в стандарте SQL",
+    "answers": [
+      "VARCHAR2",
+      "INTEGER",
+      "REAL",
+      "DOUBLE PRECISION",
+      "SMALINT"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Что делает данная команда?",
+    "answers": [
+      "Создает таблицу с 3 полями",
+      "Создает  таблицу с 4 полями",
+      "Команда не выполнится",
+      "Устанавливает первичный ключ в таблицу",
+      "Создает представление"
+    ],
+    "question_images": [
+      "image19.png"
+    ],
+    "answer_images": []
+  },
+  {
+    "question": "Дана таблица. Что выполнит следующая команда? ALTER TABLE STUDENT MODIFY(im char(35))",
+    "answers": [
+      "Увеличит столбец im до 35 знаков",
+      "Создаст столбец im",
+      "Команда не выполнится, так как имя таблицы не верное",
+      "Команда не выполнится, так как имя столбца не верно написан",
+      "Команда удалит поле im"
+    ],
+    "question_images": [
+      "image20.png"
+    ],
+    "answer_images": []
+  },
+  {
+    "question": "Дана таблица Что выполнит следующая команда? ALTER TABLE STUDENT DISABLE UNIQUE(im )",
+    "answers": [
+      "Отключает UNIQUE",
+      "Модифицирует поле",
+      "Включает UNIQUE",
+      "Удалаяет уникальное поле im",
+      "Ошибка синтаксиса команды"
+    ],
+    "question_images": [
+      "image21.png"
+    ],
+    "answer_images": []
+  },
+  {
+    "question": "Что входит в основные обязанности администратора баз данных SQL Server?",
+    "answers": [
+      "установка и настройка SQL Server",
+      "конфигурирование сервера, на котором установлен MS SQL",
+      "обеспечение пользователя установочным файлом",
+      "обеспечение работоспозобности базы данных",
+      "контроль безопасности базы данных"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Какой вариант выборки из таблицы 9-ти значных чисел вернет правильный результат?",
+    "answers": [
+      "SELECT col1 FROM test WHERE col1 BETWEEN 100000000 AND 999999999",
+      "SELECT col1 FROM test where col1>= power(10., 9) col1 < power(10., 10)",
+      "SELECT col1 FROM test where col1>= power(10., 9) 70 / 461",
+      "SELECT COUNT(col1,9) FROM test",
+      "SELECT COL1 FROM TEST"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Что вернется в результате выполнения запроса Select 1?",
+    "answers": [
+      "1",
+      "Ошибка",
+      "Select 1",
+      "NULL",
+      "NullPointerException"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Какие базы данных создаются автоматически при установке SQL Server?",
+    "answers": [
+      "model , msdb",
+      "test",
+      "distribution",
+      "Testdb",
+      "edu"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Что отобразится в результате выполнения запроса SELECT * FROM INFORMATION_SCHEMA.COLUMNS ?",
+    "answers": [
+      "Информация о колонках, содержащихся в базе данных",
+      "Информация о процедурах, содержащихся в базе данных",
+      "Информация о триггерах, содержащихся в базе данных",
+      "Информация об ошибках при создании колонок, содержащихся в базе данных",
+      "NullPointerException"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Что выдаст следующий код (при стандартных настройках сервера)?",
+    "answers": [
+      "13",
+      "20",
+      "6",
+      "выдаст ошибку",
+      "ничего из вышеперечисленного"
+    ],
+    "question_images": [
+      "image22.png"
+    ],
+    "answer_images": []
+  },
+  {
+    "question": "Какой оператор используется для удаления записей в таблице?",
+    "answers": [
+      "DELETE",
+      "UPDATE",
+      "DROP",
+      "SELECT",
+      "INSERT"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Отметьте неверные форматы для имен объектов:",
+    "answers": [
+      "Объект.Схема",
+      "Сервер.БазаДанных.Схема.Объект",
+      "БазаДанных..Объект",
+      "БазаДанных.Схема.Объект",
+      "Cервер.БазаДанных.Объект.Схема"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Какие операции можно выполнить с базой данных tempdb?",
+    "answers": [
+      "Никаких действий нельзя выполнить",
+      "Изменение владельца базы данных",
+      "Удаление базы данных",
+      "Резервное копирование и восстановление из копии",
+      "Копирование базы данных"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Каким будет результат выполнения запроса?",
+    "answers": [
+      "2011-02-28 00:00:00.000",
+      "2011-02-29 00:00:00.000",
+      "2014-11-29 00:00:00.000",
+      "2010-12-02 00:00:00.000",
+      "2012-12-02 00:00:00.000"
+    ],
+    "question_images": [
+      "image23.png"
+    ],
+    "answer_images": []
+  },
+  {
+    "question": "Какая функция используется для получения текущей даты и времени?",
+    "answers": [
+      "GETDATE()",
+      "TIMESTAMP()",
+      "DATE()",
+      "NOW()",
+      "GETDATETIME()"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Что возвратится в результате выполнения select '15'+2?",
+    "answers": [
+      "17",
+      "Ошибка",
+      "'152'",
+      "'17'",
+      "NullPointerException"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Что произойдет при выполнении следующего скрипта?",
+    "answers": [
+      "Произойдет вставка в таблицу test значения '1'",
+      "Возвратится ошибка при создании таблицы",
+      "Возвратится ошибка при попытке выполнить INSERT",
+      "Будет возвращено две ошибки",
+      "Error"
+    ],
+    "question_images": [
+      "image24.png"
+    ],
+    "answer_images": []
+  },
+  {
+    "question": "Для чего используется утилита SQLCMD?",
+    "answers": [
+      "Предназначена для нерегулярного запуска нерегламентированных инструкций и сценариев Transact-SQL",
+      "Предназначена для регулярного запуска регламентированных инструкций и сценариев Transact-SQL",
+      "предназначена для нерегулярного запуска регламентированных инструкций и сценариев Transact-SQL",
+      "Предназначена для установки привилегий через командную строку через удаленный клиент",
+      "Предназначена для работы БД с Windows"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Каких объектов не существует в SQL Server?",
+    "answers": [
+      "Constant",
+      "Constraint",
+      "Default",
+      "User-defined function",
+      "Final"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Что содержит себе cистемная таблица sysobjects?",
+    "answers": [
+      "Содержит по одной строке на каждый объект базы данных",
+      "Содержит по одной строке на каждую системную ошибку или предупреждение, которые может вернуть SQL Server",
+      "Содержит по одной строке на каждую базу данных",
+      "Содержит одну строку для каждого аккаунта пользователя, который может присоединиться к SQL Server",
+      "Содержит системные ошибки"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Что такое пулинг соединений (connection pooling)?",
+    "answers": [
+      "Это технология сохранения открытых подключений на клиенте с возможностью повторного использования",
+      "Это технология сохранения активных подключений на сервере БД с возможностью повторного использования на клиенте",
+      "Это технология сохранения активных подключений на клиенте с возможностью повторного использования на сервере БД для отправки ответов на запросы",
+      "Это технология сохранения активных подключений на сервере БД с возможностью повторного использования для отправки ответов на запросы клиента",
+      "Это соединение с удаленным клиентом"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Можно ли использовать оператор UPDATE для обьектов View?",
+    "answers": [
+      "Можно, но только для обновления колонок одной таблицы и при установки свойства Bind to Schema в значение Yes",
+      "Можно всегда",
+      "Нельзя",
+      "Можно в некоторых СУБД",
+      "Нельзя обычным пользователям"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "В SQL Server создана таблица tb_ts имеющая одну колонку типа integer, что произойдет при выполнении скрипта?",
+    "answers": [
+      "В таблицу tb_ts вставится значение NULL",
+      "В таблицу tb_ts вставится пустая строка",
+      "Произойдет ошибка",
+      "Запросит у пользователя ввод значения переменной @var",
+      "NullReferentException"
+    ],
+    "question_images": [
+      "image25.png"
+    ],
+    "answer_images": []
+  },
+  {
+    "question": "Что возвратится в результате выполнения select '15'+'2'?",
+    "answers": [
+      "'152'",
+      "'15+2'",
+      "17",
+      "'17'",
+      "18"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Создания какого оператора не существует в MS SQL?",
+    "answers": [
+      "CREATE LIST",
+      "CREATE ENDPOINT",
+      "CREATE DEFAULT",
+      "CREATE CONTRACT",
+      "CREATE TABLE"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Таблица test содержит две колонки: ID INT IDENTITY NOT NULL PRIMARY KEY, Name VARCHAR(40) NOT NULL. Укажите правильный вариант вставки данных",
+    "answers": [
+      "SET IDENTITY_INSERT test ON GO INSERT INTO test (ID, Name) VALUES (3, 'Garden shovel')",
+      "INSERT INTO test (ID, Name) VALUES (3, 'Garden shovel')",
+      "INSERT INTO test () VALUES ('Garden shovel')",
+      "INSERT INTO test VALUES (3, 'Garden shovel')",
+      "SET IDENTITY_INSERT test ON GO INSERT INTO test (ID, Name) VALUES (3, Garden shovel)"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "В чём заключается основное отличие правил (RULES) от триггеров (TRIGGERS)?",
+    "answers": [
+      "Правила срабатывают на этапе разбора запроса, ещё до выполнения, а триггеры - реакция на изменение данных",
+      "Правила полностью аналогичны триггерам, но срабатывают раньше них",
+      "Правила - реакция на изменение данных, а триггеры замещают операции",
+      "Ничего из вышеперечисленного",
+      "TRIGGERS это физические элементы"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Предложения ON UPDATE и ON DELETE могут применяться в операторах:",
+    "answers": [
+      "CREATE TABLE",
+      "CREATE PROCEDURE",
+      "SELECT",
+      "CREATE FUNCTION",
+      "UPDATE"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Какие типы допускаются как тип возвращаемого значения для функции?",
+    "answers": [
+      "nvarchar",
+      "ntext",
+      "timestamp",
+      "image",
+      "text"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Что нельзя узнать из системного журнала?",
+    "answers": [
+      "транзакции, выполненные пользователями",
+      "данные о регулярных работах",
+      "результаты наблюдений",
+      "сбои системы",
+      "время входа каждого пользователя"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Временные таблицы с префиксом # хранятся",
+    "answers": [
+      "в системной базе данных tempdb",
+      "в системной базе данных msdb",
+      "в системной базе данных workdb",
+      "во временном файле системного каталога Windows Temp",
+      "во временных каталогах базы данных"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Что является признаком временной таблицы при ее создании через CREATE TABLE?",
+    "answers": [
+      "#,##",
+      "*",
+      "/",
+      "||",
+      "/**/"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Для каких целей служит объект Rule в SQL Server?",
+    "answers": [
+      "Определяет набор строк и ассоциированных с ними колонок",
+      "Обеспечивает средство для просмотра данных из одной или нескольких таблиц или баз данных",
+      "Описывает информацию о том, какие значения разрешены для хранения в колонке или типе данных",
+      "Обеспечивает значения, которые будут помещены в колонку, если не указано другого значения",
+      "Определяет права пользователей"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Имеется таблица tovar: id int, name char(56), price int. Что будет в результате выполнения запроса?",
+    "answers": [
+      "Вернется id, name, price из таблицы Tovar у которых цена больше 200 и вывод будет сгруппирован по полю id и name",
+      "Вернется id, name, price из таблицы Tovar у которых цена больше 200 и вывод будет отсортирован по полю id и name",
+      "Вернется id, name, price из таблицы Tovar",
+      "Вернется сообщение о ошибке",
+      "Вернет все поля"
+    ],
+    "question_images": [
+      "image26.png"
+    ],
+    "answer_images": []
+  },
+  {
+    "question": "Структура данных, помогающая быстро найти элементы данных при наличии части их значения - это",
+    "answers": [
+      "индекс",
+      "менеджер памяти",
+      "менеджер транзакций",
+      "транзакция",
+      "процессор запроса"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Компонент, задача которого получать требуемую информацию из хранилища данных и изменять в нем информацию по требованию выше уровней системы",
+    "answers": [
+      "менеджер памяти",
+      "индекс",
+      "менеджер транзакций",
+      "транзакция",
+      "процессор запроса"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Что не относится к требованиям, предъявляемым к выполнению транзакций?",
+    "answers": [
+      "дискретность",
+      "атомарность",
+      "непротиворечивость",
+      "изоляция",
+      "долговременность"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Отвечает за целостность системы",
+    "answers": [
+      "менеджер транзакций",
+      "индекс",
+      "менеджер памяти",
+      "модификация",
+      "процессор запроса"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Группа операций, которые необходимо выполнить последовательно как единое целое",
+    "answers": [
+      "транзакция",
+      "поиск данных",
+      "форматирование",
+      "сортировка",
+      "группировка"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Операции по изменению данных",
+    "answers": [
+      "модификация",
+      "редактирование",
+      "форматирование",
+      "интеграция",
+      "предельные размеры и эксплуатационные ограничения"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "К числу основных показателей пригодности программных продуктов не относится",
+    "answers": [
+      "удобство и простота внедрения",
+      "вид программного продукта",
+      "категории пользователей",
+      "качество средств разработки",
+      "модель представления данных"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Что не относится к тенденциям развития СУБД?",
+    "answers": [
+      "переподготовка пользователей",
+      "поиск современных моделей данных в БД",
+      "разработка новых архитектур СУБД",
+      "распределенная обработка информации в сети",
+      "обработка больших объемов информации"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Назовите компонент модели данных. Это:",
+    "answers": [
+      "множество доступных операций над данными",
+      "структура данных",
+      "СУБД",
+      "инструментальные программные средства",
+      "тип данных"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Что не относится к типовым структурам данных в моделях?",
+    "answers": [
+      "тип данных",
+      "элемент данных",
+      "запись",
+      "агрегат данных",
+      "база данных"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Какая модель данных предоставляет эффективное использование памяти?",
+    "answers": [
+      "иерархическая",
+      "физическая",
+      "реляционная",
+      "сетевая",
+      "объектно-ориентированная"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "В какой модели данных наблюдается сложность и жесткость схемы БД, построенной на ее основе?",
+    "answers": [
+      "сетевой",
+      "иерархической",
+      "постреляционной",
+      "объектно-ориентированной",
+      "реляционной"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "В чем универсальность таблицы-отношения?",
+    "answers": [
+      "возможность унификации обработки данных различных СУБД",
+      "использование аппарата алгебры отношений",
+      "применение реляционного исчисления",
+      "все ответы верны",
+      "позволяет хранить данные и моделировать связи между ними"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Домен – это",
+    "answers": [
+      "множество допустимых значений атрибутов",
+      "строка заголовков таблицы",
+      "строка таблицы",
+      "описание свойств таблицы",
+      "значение поля в записи"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Кортеж - это",
+    "answers": [
+      "строка таблицы",
+      "строка заголовков таблицы",
+      "описание свойств таблицы",
+      "множество допустимых значений атрибутов",
+      "значение поля в записи"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Главной составляющей в жизненном цикле БД является…",
+    "answers": [
+      "создание единой базы данных и программ",
+      "загрузка данных",
+      "хранимые процедуры",
+      "планирование разработки базы данных",
+      "разработка приложений"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "На каком этапе ЖЦ БД осуществляется проектирование транзакций",
+    "answers": [
+      "разработка приложений",
+      "проектирование БД",
+      "реализация",
+      "планирование разработки БД",
+      "определение требований к системе"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Независимая сущность – это",
+    "answers": [
+      "стержневая сущность",
+      "ассоциативная сущность",
+      "обозначающая сущность",
+      "первичный ключ",
+      "характеристическая сущность"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Что является центральной компонентой ИЛМ?",
+    "answers": [
+      "описание объектов и связей",
+      "лингвистические отношения",
+      "описание информационных потребностей пользователи",
+      "алгоритмические показатели",
+      "ограничение целостности"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Подклассом ассоциативных сущностей является:",
+    "answers": [
+      "обозначение",
+      "характеристика",
+      "атрибут",
+      "сущность",
+      "связь"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "В какой модели данных структура записи должна быть линейной:",
+    "answers": [
+      "физической",
+      "иерархической",
+      "сетевой",
+      "внешней",
+      "реляционной"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Схемой хранения называется",
+    "answers": [
+      "описание физической структуры БД",
+      "описание БД на языке СУБД",
+      "описание БД с точки зрения пользователей",
+      "описание данных в БД",
+      "метаданные"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Что не влияет на скорость обмена данными с диском?",
+    "answers": [
+      "время работы ПЭВМ",
+      "время установки головки диска",
+      "время активизации головки",
+      "задержка вращения",
+      "скорость обмена данными"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Работу с базами данных, размещенными на сервере, можно разделить на этапы. Выделите лишний",
+    "answers": [
+      "осуществление безопасности",
+      "создание базы данных и таблиц",
+      "создание представлений и хранимых процедур",
+      "работа с таблицами",
+      "администрирование"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Какой смысл имеет параметр PRIMARY команды CREATE DATABASE?",
+    "answers": [
+      "определяет первичный файл",
+      "определяет список файлов на диске для размещения информации базы данных",
+      "определяет список файлов на диске для размещения журнала транзакций",
+      "определяет первоначальный размер файла",
+      "определяет максимальный размер файла базы данных"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Какой смысл имеет параметр ON команды CREATE DATABASE?",
+    "answers": [
+      "определяет список файлов на диске для размещения информации базы данных",
+      "определяет список файлов на диске для размещения журнала транзакций",
+      "определяет первичный файл",
+      "определяет первоначальный размер файла",
+      "определяет максимальный размер файла базы данных"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Двоичные данные для хранения файлов",
+    "answers": [
+      "Binary(n)",
+      "Char(n)",
+      "Binarys()",
+      "Float",
+      "Decimal(p,s)"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Дата и время",
+    "answers": [
+      "Datetime",
+      "Char(n)",
+      "Binary(n)",
+      "DataTime()",
+      "Decimal(p,s)"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Символьная строка",
+    "answers": [
+      "Char(n)",
+      "Datetime",
+      "String(n)",
+      "Float",
+      "Decimal(p,s)"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Число с общим количеством цифр р и числом s цифр после запятой",
+    "answers": [
+      "Decimal(p,s)",
+      "Char(n)",
+      "Datetime",
+      "Binary(p,s)",
+      "Float(p,s)"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Атрибуты NULL …",
+    "answers": [
+      "позволяют опустить при вводе данных значения этого столбца",
+      "позволяют вводить два разных значения",
+      "ошибка, строка не введена",
+      "позволяют вводить два одинаковых значения",
+      "позволяют опустить при вводе данных значения этой строки"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Для индексов кластерного типа порядок следования строк в индексе … с физическим порядком расположения данных",
+    "answers": [
+      "совпадает",
+      "похож",
+      "отличается",
+      "разнится",
+      "отсутствует"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Фрагменты программного кода на Transact-SQL, которые выполняются на сервере",
+    "answers": [
+      "хранимые процедуры",
+      "функции",
+      "триггеры",
+      "индекс",
+      "запрос"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Что является основным достоинством использования хранимых процедур?",
+    "answers": [
+      "высокая оперативность обработки информации, обусловленная использованием мощного компьютера-сервера и тем, что для доступа к данным не тратится лишнее время, поскольку база данных размещается на сервере",
+      "определяет список файлов на диске для размещения информации базы данных",
+      "определяет список файлов на диске для размещения журнала транзакций",
+      "высокая оперативность обработки информации, обусловленная использованием мощного компьютера-клиента и тем, что для доступа к данным не тратится лишнее время, поскольку база данных размещается на сервере",
+      "максимальный размер файла базы данных"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "По области видимости различают хранимые процедуры четырех типов. Что из ниже перечисленного лишнее?",
+    "answers": [
+      "определенные",
+      "системные",
+      "локальные",
+      "временные",
+      "удаленные"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Назовите тип процедур, которые размещаются в базе данных Master, используются сервером и администратором",
+    "answers": [
+      "системные",
+      "временные",
+      "локальные",
+      "расширенные",
+      "удаленные"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Назовите тип процедур, которые размещаются в пользовательских базах данных",
+    "answers": [
+      "локальные",
+      "временные",
+      "расширенные",
+      "системные",
+      "удаленные"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "С каких символов начинаются имена временных процедур?",
+    "answers": [
+      "# или ##",
+      "??",
+      "xp_",
+      "/ или //",
+      "+"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "С каких символов начинаются имена расширенных хранимых процедур?",
+    "answers": [
+      "xp_",
+      "??",
+      "# или ##",
+      "/ или //",
+      "+"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Использование в имени процедуры составляющей \";версия\" …",
+    "answers": [
+      "позволяет получить группу одноименных процедур с одинаковыми имена и разными версиями",
+      "позволяет получит одну из процедур из указанной версии",
+      "позволяет получить группу одноименных процедур с разными именами и одинаковой версией",
+      "ничего не означает, нужна только для оформления",
+      "позволяет добавить процедуру в указанную версию"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Разновидность хранимых процедур, запускаемых автоматически при попытке изменения данных в таблицах",
+    "answers": [
+      "триггеры",
+      "функции",
+      "расширенные хранимые процедуры",
+      "индекс",
+      "запрос"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Параметр WITH ENCRYPTION",
+    "answers": [
+      "служит для предотвращения возможности прочтения текста триггера после помещения его на сервер",
+      "служит для возможности прочтения текста триггера после помещения его на сервер",
+      "служит для предотвращения возможности прочтения текста процедуры после помещения его на сервер",
+      "служит для предотвращения возможности прочтения текста функции после помещения его на сервер",
+      "служит для предотвращения возможности прочтения текста запроса после помещения его на сервер"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Уровень, определяющий физический вид базы данных, наиболее близкий к физическому хранению",
+    "answers": [
+      "внутренний",
+      "пользовательский",
+      "внешний",
+      "концептуальный",
+      "административный"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Структурный уровень, который дает представление о логической схеме БД",
+    "answers": [
+      "концептуальный",
+      "пользовательский",
+      "внешний",
+      "внутренний",
+      "административный"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Структурный уровень БД, определяющий пользовательские представления данных",
+    "answers": [
+      "внешний",
+      "пользовательский",
+      "концептуальный",
+      "внутренний",
+      "административный"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Общее описание БД",
+    "answers": [
+      "схема",
+      "уровень",
+      "архитектура",
+      "структура",
+      "поле"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Главное назначение трехуровневой архитектуры",
+    "answers": [
+      "обеспечение независимости от данных",
+      "обеспечение целостности данных",
+      "обеспечение целостности архитектуры",
+      "обеспечение безопасности от вторжения",
+      "обеспечение защиты данных"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Что из ниже перечисленного не входит в перечень основных свойств БД?",
+    "answers": [
+      "однозначность",
+      "целостность",
+      "восстанавливаемость",
+      "безопасность",
+      "предельные размеры и эксплуатационные ограничения"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Данное свойство предполагает возможность восстановления БД после сбоя системы или отдельных видов порчи системы",
+    "answers": [
+      "восстанавливаемость",
+      "целостность",
+      "безопасность",
+      "эффективность",
+      "предельные размеры и эксплуатационные ограничения"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Свойство БД, которое предполагает защиту данных от преднамеренного и непреднамеренного доступа, модификации или разрушения",
+    "answers": [
+      "безопасность",
+      "целостность",
+      "восстанавливаемость",
+      "эффективность",
+      "предельные размеры и эксплуатационные ограничения"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Как связываются данные в БД?",
+    "answers": [
+      "с их внутренними логическими отношениями",
+      "физическими указателями",
+      "индексами",
+      "тегами",
+      "с помощью СУБД"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "По какому признаку базы данных делятся на документальные и фактографические",
+    "answers": [
+      "по типу хранимой информации",
+      "по форме представления",
+      "по характеру организации данных",
+      "по предметной области",
+      "по времени хранения данных"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Поименованная совокупность взаимосвязанных данных, находящихся под управлением СУБД",
+    "answers": [
+      "БД",
+      "БнД",
+      "СУБД",
+      "ЭС",
+      "ИС"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Какой язык входит в состав языка описания данных (ЯОД)?",
+    "answers": [
+      "язык описания схем",
+      "ЯМД",
+      "язык запросов QBE",
+      "язык запросов SQL",
+      "машинный язык"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Как подразделяются языки манипулирования данными (ЯМД)?",
+    "answers": [
+      "на процедурные и непроцедурные языки",
+      "на последовательные и циклические языки",
+      "на статические и динамические языки",
+      "на языки высокого и низкого уровня",
+      "на машинные и операторные языки"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Указать языки, которые позволяют формировать сложные запросы, относящиеся к нескольким взаимосвязанным записям",
+    "answers": [
+      "комплексные языки запросов",
+      "ЯОД",
+      "ЯМД",
+      "машинно-ориентированные языки спецификаций",
+      "языки приложений"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "По форме представления языковые средства бывают…",
+    "answers": [
+      "аналитичные, графические, табличные",
+      "высокого и низкого уровня",
+      "последовательные и циклические",
+      "машинные и операторные",
+      "процедурные и непроцедурные"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Специальным образом описанное требование, определяющее состав производимых над БД операций по выборке, удалению или модификации хранимых данных",
+    "answers": [
+      "запрос",
+      "индекс",
+      "форма",
+      "выборка",
+      "процессор анализа"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Результатом выполнения запроса является",
+    "answers": [
+      "новая таблица",
+      "индекс",
+      "поле",
+      "отчет",
+      "анализ"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Различают два основных метода использования встроенного SQL. Какие?",
+    "answers": [
+      "статистические и динамические",
+      "высокого и низкого уровня",
+      "последовательные и циклические",
+      "машинные и операторные",
+      "процедурные и непроцедурные"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Представление - это",
+    "answers": [
+      "разновидность запроса",
+      "форма",
+      "отчет",
+      "программное приложение",
+      "встроенный язык"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Какой язык не обладает функциями полноценного языка разработки?",
+    "answers": [
+      "язык SQL",
+      "язык QBE",
+      "Delphi",
+      "C++",
+      "Java"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Возвращает данные из одной или нескольких таблиц и отображает их в виде таблицы",
+    "answers": [
+      "запрос на выборку",
+      "запрос на обновление",
+      "запрос на удаление записей",
+      "запрос на добавление записей",
+      "запросы на создание таблиц"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Создает новую таблицу на основе всех или части данных из одной или нескольких таблиц",
+    "answers": [
+      "запросы на создание таблиц",
+      "запрос на обновление",
+      "запрос на выборку",
+      "запрос на удаление записей",
+      "запрос на добавление записей"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Вносит общие изменения в группу записей одной или нескольких таблиц",
+    "answers": [
+      "запрос на обновление",
+      "запрос на выборку",
+      "запрос на удаление записей",
+      "запрос на добавление записей",
+      "запросы на создание таблиц"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Синтаксис SQL-инструкций не включает",
+    "answers": [
+      "ссылки на другие запросы",
+      "название инструкции (команду)",
+      "предложение, определяющие источники, условия операции",
+      "предикаты, определяющие способы и режимы отбора записей, задаваемых предложениями",
+      "выражения, значения которых задают свойства и параметры инструкции и предложения"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Функция на создание таблицы",
+    "answers": [
+      "CREATE TABLE",
+      "CREATE INDEX",
+      "ALTER TABLE",
+      "DROP",
+      "INSERT"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Функция на изменение структуры ранее созданной таблицы",
+    "answers": [
+      "ALTER TABLE",
+      "CREATE TABLE",
+      "CREATE INDEX",
+      "DROP",
+      "INSERT"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Функция на добавление данных в базу данных",
+    "answers": [
+      "INSERT",
+      "CREATE TABLE",
+      "CREATE INDEX",
+      "ALTER TABLE",
+      "DROP"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Логическое объединение нескольких компьютеров сети по некоторому признаку (отделам, задачам и т. п.)",
+    "answers": [
+      "рабочая группа",
+      "рабочая область",
+      "рабочая часть",
+      "рабочая сеть",
+      "рабочая система"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Обеспечивает способ объединения большого числа серверов в несколько удобно управляемых групп",
+    "answers": [
+      "серверная группа",
+      "рабочая группа",
+      "компьютер-клиент",
+      "фрагмент сети",
+      "роль"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Утилита, предоставляющая возможности запуска, остановки и временной приостановки (паузы) работы SQL Server",
+    "answers": [
+      "SQL Server Enterprise Manager",
+      "SQL Server Query Analyzer",
+      "ISQL (Interactive Structured Query Language)",
+      "SQL Server Service Manager",
+      "SQL Server Books Onfine"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Приложение, предоставляющее пользователю техническую документацию по продукту Microsoft SQL Server 7.0. состоящую из нескольких основных разделов",
+    "answers": [
+      "SQL Server Service Manager",
+      "SQL Server Query Analyzer",
+      "ISQL (Interactive Structured Query Language)",
+      "SQL Server Enterprise Manager",
+      "SQL Server Books Onfine"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Расширение языка SQL компаний Microsoft (для Microsoft SQL Server) и Sybase (для Adaptive Server Enterprise)",
+    "answers": [
+      "Transact-SQL",
+      "SQL2",
+      "BDE",
+      "QBE",
+      "PlSQL"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Какая команда меню отображает объекты в виде маленьких иконок?",
+    "answers": [
+      "Small",
+      "Large",
+      "Status Bar",
+      "Toolbars",
+      "Detail"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Что не относится к дополнительным возможностям языка SQL?",
+    "answers": [
+      "запуск утилит и приложений",
+      "управляющие операторы",
+      "локальные переменные",
+      "функции для обработки строк",
+      "поддержка аутентификации MS Windows"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Свойства ключа отношения зависят от…",
+    "answers": [
+      "вида ключа",
+      "размера ключа",
+      "нормальной формы, в которой находится отношение",
+      "значения отношения",
+      "типа данных ключа"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Избыточная функциональная зависимость заключает в себе информацию, которая…",
+    "answers": [
+      "может быть получена на основе других функциональных зависимостей",
+      "позволяет независимо оперировать детерминантом и функцией",
+      "определяет набор атрибутов, входящих в состав первичного ключа отношения",
+      "позволяет исключить из отношения все потенциальные ключи",
+      "может быть изменена на основе других функциональных зависимостей"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Отношение находится в первой нормальной форме, если…",
+    "answers": [
+      "все его атрибуты атомарны",
+      "оно не содержит составных возможных ключей",
+      "оно содержит первичный ключ",
+      "его первичный ключ атомарен",
+      "Оно имеет более одного альтернативного ключа"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Отношение находится во второй нормальной форме, если…",
+    "answers": [
+      "все его атрибуты, не входящие в состав первичного ключа, функционально полно зависят от первичного ключа",
+      "оно не имеет первичного ключа",
+      "оно имеет более одного альтернативного ключа",
+      "хотя бы один его атрибут, не входящий в состав первичного ключа, транзитивно зависит от первичного ключа",
+      "все его атрибуты атомарны"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Третья нормальная форма требует, чтобы неключевые атрибуты отношения зависели от первичного ключа…",
+    "answers": [
+      "нетранзитивно",
+      "транзитивно",
+      "избыточно",
+      "многозначно",
+      "однозначно противоречат друг другу"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Способы завершения транзакций:",
+    "answers": [
+      "Фиксация, откат",
+      "Фиксация, отмена",
+      "Сохранение, откат",
+      "Сохранение, отмена",
+      "Фиксация, сохранение, откат"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Фиксация – это",
+    "answers": [
+      "Запись изменений в БД на диск при успешном выполнении транзакции",
+      "Сохранение изменений в БД при любом исходе выполнения транзакции",
+      "Обновление данных в БД",
+      "Процесс работы с данными",
+      "Сохранение результата запроса к БД"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Действие, аннулирующее все изменения данных, которые были выполнены операторами SQL в теле текущей незавершенной транзакции:",
+    "answers": [
+      "откат",
+      "отмена",
+      "фиксация",
+      "сохранение результата транзакции",
+      "запрос"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Под надежностью хранения СУБД подразумевается то, что:",
+    "answers": [
+      "СУБД должна быть в состоянии восстановить последнее согласованное состояние БД после любого аппаратного или программного сбоя",
+      "СУБД должна быть в состоянии восстановить любое согласованное состояние БД после любого аппаратного или программного сбоя",
+      "СУБД должна быть в состоянии восстановить начальное состояние БД после любого аппаратного или программного сбоя",
+      "СУБД должна быть в состоянии восстановить последнее согласованное состояние БД после любого аппаратного сбоя",
+      "СУБД должна быть в состоянии восстановить последнее согласованное состояние БД после любого  программного сбоя"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Овалом обозначается",
+    "answers": [
+      "Атрибут",
+      "Стержневая сущность",
+      "Характеристическая сущность",
+      "Ассоциативная сущность",
+      "Представление"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Для проверки правильности логической модели данных используется метод",
+    "answers": [
+      "нормализации",
+      "актуализации",
+      "преобразования",
+      "представления",
+      "формализации"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Требование …… сущностей состоит в том, что любой экземпляр сущности любого отношения отличим от любого другого экземпляра сущности этого отношения",
+    "answers": [
+      "целостность",
+      "полнота",
+      "логичность",
+      "формальность",
+      "актуальность"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "В определении ссылочной целостности участвуют два отношения:",
+    "answers": [
+      "родительское и дочернее",
+      "первичное и вторичное",
+      "первичное и внешнее",
+      "главное и второстепенное",
+      "основное и второстепенное"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Указатель на данные в таблице",
+    "answers": [
+      "индекс",
+      "атрибут",
+      "свойство",
+      "строка",
+      "ключ"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Индекс, составленный по значениям нескольких столбцов таблицы",
+    "answers": [
+      "составной индекс",
+      "сгруппированный индекс",
+      "неявный индекс",
+      "уникальный индекс",
+      "явный индекс"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Индекс, создаваемые автоматически сервером базы данных при создании объектов",
+    "answers": [
+      "неявный индекс",
+      "составной индекс",
+      "сгруппированный индекс",
+      "уникальный индекс",
+      "явный индекс"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Типы индексов",
+    "answers": [
+      "первичный индекс, индекс кластеризации, вторичный индекс",
+      "индекс кластеризации, вторичный индекс",
+      "первичный индекс, вторичный индекс, второстепенный индекс",
+      "основной индекс, индекс кластеризации, вторичный индекс",
+      "первичный индекс, вторичный индекс"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Оператор CREATE DATABASE относится к",
+    "answers": [
+      "операторы определения объектов базы данных",
+      "операторы манипулирования данными",
+      "операторы представления данных",
+      "операторы защиты и управления данными",
+      "операторы формирования данных"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Оператор CREATE VIEW относится к",
+    "answers": [
+      "операторы определения объектов базы данных",
+      "операторы манипулирования данными",
+      "операторы представления данных",
+      "операторы изменения данных",
+      "операторы формирования данных"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Оператор INSERT относится к",
+    "answers": [
+      "операторы манипулирования данными",
+      "операторы определения объектов базы данных",
+      "операторы представления данных",
+      "операторы защиты и управления данными",
+      "операторы формирования данных"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Оператор DELETE относится к",
+    "answers": [
+      "операторы манипулирования данными",
+      "операторы определения объектов базы данных",
+      "операторы представления данных",
+      "операторы защиты и управления данными",
+      "операторы формирования данных"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Ключевое слово, указывает, что в команде должны быть заданы расположение файлов журнала, их имена, объем и величина объема приращения",
+    "answers": [
+      "LOG ON",
+      "ON",
+      "NAME",
+      "FILEGROWTH",
+      "FILENAME"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Базовые таблицы создаются в SQL с помощью предложения",
+    "answers": [
+      "CREATE TABLE",
+      "DROP TABLE",
+      "INSERT TABLE",
+      "ADD TABLE",
+      "NEW TABLE"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Существующую базовую таблицу можно в любой момент уничтожить с помощью предложения",
+    "answers": [
+      "DROP TABLE",
+      "CREATE TABLE",
+      "INSERT TABLE",
+      "ADD TABLE",
+      "NEW TABLE"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Для построения индекса в SQL существует предложение",
+    "answers": [
+      "CREATE INDEX",
+      "DROP INDEX",
+      "INSERT INDEX",
+      "ADD INDEX",
+      "NEW INDEX"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Если вы помещаете ограничение столбца ……… в поле при создании таблицы, база данных отклонит любую попытку ввода в это поле для одной из строк, значения, которое уже представлено в другой строке",
+    "answers": [
+      "UNIQUE",
+      "NOT NULL",
+      "NULL",
+      "CLUSTERED",
+      "CHECK"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Ограничение ……… позволяет установить условие, которому должно удовлетворять значение вводимое в таблицу, прежде чем оно будет принято:",
+    "answers": [
+      "CHECK",
+      "UNIQUE",
+      "NOT NULL",
+      "NULL",
+      "CLUSTERED"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Предложение …… означает выбор данных из указанных столбцов",
+    "answers": [
+      "SELECT",
+      "FROM",
+      "WHERE",
+      "ORDER BY",
+      "HAVING"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Предложение …… означает упорядочить  результаты выбора данных",
+    "answers": [
+      "ORDER BY",
+      "SELECT",
+      "FROM",
+      "WHERE",
+      "HAVING"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Предложение …… означает, в результате выдаются лишь те группы, которые удовлетворяют указанному перечню условий отбора групп",
+    "answers": [
+      "HAVING",
+      "SELECT",
+      "FROM",
+      "WHERE",
+      "ORDER BY"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Оператор …… определяет набор значений, в который данное значение может или не может быть включено",
+    "answers": [
+      "IN",
+      "AND",
+      "AT",
+      "OR",
+      "NOT"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Функция, которая определяет число значений в столбце",
+    "answers": [
+      "COUNT",
+      "SUM",
+      "AVG",
+      "MAX",
+      "MIN"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Функция, которая определяет сумму значений в столбце",
+    "answers": [
+      "SUM",
+      "COUNT",
+      "AVG",
+      "MAX",
+      "MIN"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Функция, которая определяет среднее значение в столбце",
+    "answers": [
+      "AVG",
+      "COUNT",
+      "SUM",
+      "MAX",
+      "MIN"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Функция COUNT",
+    "answers": [
+      "определяет число значений в столбце",
+      "определяет сумму значений в столбце",
+      "определяет среднее значение в столбце",
+      "определяет набор значений, в который данное значение может или не может быть включено",
+      "означает, в результате выдаются лишь те группы, которые удовлетворяют указанному перечню условий отбора групп"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Функция AVG",
+    "answers": [
+      "определяет среднее значение в столбце",
+      "определяет сумму значений в столбце",
+      "определяет число значений в столбце",
+      "определяет набор значений, в который данное значение может или не может быть включено",
+      "означает, в результате выдаются лишь те группы, которые удовлетворяют указанному перечню условий отбора групп"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Функция SUM",
+    "answers": [
+      "определяет сумму значений в столбце",
+      "определяет среднее значение в столбце",
+      "определяет число значений в столбце",
+      "определяет набор значений, в который данное значение может или не может быть включено",
+      "означает, в результате выдаются лишь те группы, которые удовлетворяют указанному перечню условий отбора групп"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Оператор IN",
+    "answers": [
+      "определяет набор значений, в который данное значение может или не может быть включено",
+      "определяет сумму значений в столбце",
+      "определяет среднее значение в столбце",
+      "определяет число значений в столбце",
+      "означает, в результате выдаются лишь те группы, которые удовлетворяют указанному перечню условий отбора групп"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Ключевое слово …………, которое указывает, что избыточные дублирующие значения должны быть исключены перед тем, как будет применяться функция",
+    "answers": [
+      "DISTINCT",
+      "RESTRICT",
+      "DROP",
+      "UNIQUE",
+      "CLUSTERED"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Ключевое слово DISTINCT используют для",
+    "answers": [
+      "Указания, что в результате запроса повторяющиеся значения должны быть удалены",
+      "Указания, что в результате запроса необходимо вывести на экран все значения",
+      "Указания, что необходимо выдать результат, соответствующий заданному условию",
+      "Задания начальных значений определяемых параметров",
+      "Формирования результирующих полей запроса"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "... двух таблиц содержит те строки, которые есть либо в первой, либо во второй, либо в обеих таблицах",
+    "answers": [
+      "объединение",
+      "пересечение",
+      "селекция",
+      "произведение",
+      "деление"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "... таблицы создается из указанных ее столбцов (в заданном порядке) с последующим исключением избыточных дубликатов строк",
+    "answers": [
+      "проекция",
+      "объединение",
+      "пересечение",
+      "селекция",
+      "произведение"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "… двух таблиц содержит только те строки, которые есть и в первой, и во второй",
+    "answers": [
+      "пересечение",
+      "объединение",
+      "селекция",
+      "произведение",
+      "проекция"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "… двух таблиц содержит только те строки, которые есть в первой, но отсутствуют во второй",
+    "answers": [
+      "разность",
+      "объединение",
+      "пересечение",
+      "селекция",
+      "произведение"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Модификация данных может выполняться с помощью предложений",
+    "answers": [
+      "DELETE, INSERT, UPDATE",
+      "DELETE, INSERT, CREATE",
+      "DELETE, CREATE, UPDATE",
+      "CREATE, INSERT, UPDATE",
+      "DELETE, DROP, UPDATE"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "DELETE, INSERT, UPDATE – это предложения",
+    "answers": [
+      "Модификации данных",
+      "Обновления данных",
+      "Ввода данных",
+      "Удаления данных",
+      "Защиты данных"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Пошаговый обратимый процесс композиций или декомпозиций исходных отношений, обладающих лучшими свойствами при включении, изменении, удалении данных, назначении им ключей по определенным правилам и выявлении всех функциональных зависимостей",
+    "answers": [
+      "нормализация",
+      "формализация",
+      "представление",
+      "обновление",
+      "изменение"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Нормализация – это",
+    "answers": [
+      "пошаговый обратимый процесс композиций или декомпозиций исходных отношений, обладающих лучшими свойствами при включении, изменении, удалении данных, назначении им ключей по определенным правилам и выявлении всех функциональных зависимостей",
+      "пошаговый необратимый процесс композиций или декомпозиций исходных отношений, обладающих лучшими свойствами при включении, изменении, удалении данных, назначении им ключей по определенным правилам и выявлении всех функциональных зависимостей",
+      "пошаговый обратимый процесс декомпозиций исходных отношений, обладающих лучшими свойствами при включении, изменении, удалении данных, назначении им ключей по определенным правилам и выявлении всех функциональных зависимостей",
+      "пошаговый необратимый процесс композиций исходных отношений, обладающих лучшими свойствами при включении, изменении, удалении данных, назначении им ключей по определенным правилам и выявлении всех функциональных зависимостей",
+      "процесс декомпозиций исходных отношений, обладающих лучшими свойствами при удалении данных, назначении им ключей по определенным правилам и выявлении всех функциональных зависимостей"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Функциональная зависимость реквизитов –",
+    "answers": [
+      "зависимость, при которой в каждом экземпляре отношения определенному значению ключевого реквизита соответствует только одно значение описательного реквизита",
+      "зависимость, при которой в каждом экземпляре отношения определенному значению ключевого реквизита соответствует только одно значение неключевого реквизита",
+      "зависимость, при которой в каждом экземпляре отношения определенному значению ключевого реквизита соответствует несколько значений описательного реквизита",
+      "зависимость, при которой в одном из экземпляров отношения определенному значению ключевого реквизита соответствует только одно значение описательного реквизита",
+      "зависимость, при которой в одном из экземпляров отношения определенному значению ключевого реквизита соответствует несколько значений описательного реквизита"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "... зависимость неключевых атрибутов заключается в том, что каждый неключевой атрибут функционально зависит от ключа, но не находится в функциональной зависимости ни от какой части составного ключа",
+    "answers": [
+      "функционально полная",
+      "функционально неполная",
+      "полная",
+      "неполная",
+      "транзитивная"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Функционально полная зависимость – это такая зависимость, при которой",
+    "answers": [
+      "каждый неключевой атрибут функционально зависит от ключа, но не находится в функциональной зависимости ни от какой части составного ключа",
+      "каждый ключевой атрибут функционально зависит от неключевого, но не находится в функциональной зависимости ни от какой части составного ключа",
+      "каждый ключевой атрибут функционально зависит от всех остальных ключевых полей, и находится в функциональной зависимости от неключевых атрибутов",
+      "каждый атрибут функционально зависит от ключа и находится в функциональной зависимости от  части составного ключа",
+      "каждый атрибут зависит от ключа"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "... зависимость наблюдается в том случае, если один из двух описательных реквизитов зависит от ключа, а другой описательный реквизит зависит от первого описательного реквизита",
+    "answers": [
+      "транзитивная",
+      "функционально полная",
+      "функционально неполная",
+      "полная",
+      "неполная"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Два или более атрибута взаимно независимы, если",
+    "answers": [
+      "ни один из этих атрибутов не является функционально зависимым от других",
+      "один из этих атрибутов не является функционально зависимым от других",
+      "эти атрибуты являются функционально зависимыми от других",
+      "ни один из этих атрибутов не является зависимым от других",
+      "эти атрибуты являются транзитивно зависимыми от других"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Одно из свойств СУБД:",
+    "answers": [
+      "обеспечение языка манипулирования данными",
+      "анализ хранимых данных",
+      "возможность программирования процесса изменения данных",
+      "наличие средств параллельной работы с приложениями пользователя",
+      "возможность просмотра системной информации БД"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Система, обладающая такими свойствами как:  поддержание логически согласованного набора файлов; обеспечение языка манипулирования данными; восстановление информации после  сбоев называется:",
+    "answers": [
+      "Система управления базами данных",
+      "База Данных",
+      "Информационно Поисковая Система",
+      "Автоматизированная Система Управления Технологическим Процессом",
+      "Система Автоматизированного Проектирования"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Совокупность информации, хранящейся в БД в любой определенный момент времени, называется",
+    "answers": [
+      "состоянием БД",
+      "схемой БД",
+      "структурой БД",
+      "функциональностью БД",
+      "составом БД"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Значение ... атрибута вычисляется на основе значений других атрибутов",
+    "answers": [
+      "производного",
+      "основного",
+      "простого",
+      "составного",
+      "атомарного"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "... называется сущность, которая передает копию своего первичного ключа в отношение, представляющее дочернюю сущность, для использования в качестве внешнего ключа",
+    "answers": [
+      "Родительской",
+      "Исходной",
+      "Начальной",
+      "Первичной",
+      "Основной"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "... ключ связывает каждую строку дочернего отношения с той строкой родительского отношения, которая содержит это значение в качестве первичного ключа",
+    "answers": [
+      "Внешний",
+      "Вторичный",
+      "Составной",
+      "Производный",
+      "Дочерний"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Вставка кортежей в родительское отношение",
+    "answers": [
+      "не нарушает ссылочной целостности",
+      "нарушает ссылочную целостность",
+      "изменяет значение всех других кортежей",
+      "изменяет значение кортежей дочерних отношений",
+      "определяет домен кортежа"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Обновление кортежа в родительском отношении может привести к нарушению ссылочной целостности",
+    "answers": [
+      "если оно затрагивает значение потенциального ключа",
+      "в любом случае. Следует ограничивать обновление данных в родительском отношении",
+      "если оно затрагивает значение хотя бы одного атрибута, не обязательно ключевого",
+      "если оно изменяет значение всех атрибутов отношения",
+      "если оно изменяет значение неключевых атрибутов дочернего отношения"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Чем отличаются параметры NAME и FILENAME оператора CREATE DATABASE?",
+    "answers": [
+      "NAME – логическое имя файла, по которому происходит обращение к этому файлу со стороны SQL Server, FILENAME – физическое имя файла с указанием полного пути с обязательным указанием расширения файла",
+      "NAME – физическое имя файла с указанием полного пути с обязательным указанием расширения файла, FILENAME – логическое имя файла, по которому происходит обращение к этому файлу со стороны SQL Server",
+      "Отличий нет",
+      "NAME – физическое имя файла, по которому происходит обращение к этому файлу со стороны SQL Server, FILENAME – логическое имя файла",
+      "NAME – физическое имя файла, FILENAME – логическое имя файла"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Ограничение … позволяет установить условие, которому должно удовлетворять значение вводимое в таблицу, прежде чем оно будет принято",
+    "answers": [
+      "CHECK",
+      "DEFAULT",
+      "UNIQUE",
+      "FOREIGN KEY",
+      "NOT NULL"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Ограничение ... позволяет определить группу полей как уникальную",
+    "answers": [
+      "UNIQUE",
+      "CHECK",
+      "DEFAULT",
+      "FOREIGN KEY",
+      "NOT NULL"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Ограничение ... в команде CREATE TABLE (или ALTER TABLE ), используется, если определяемая таблица содержит поле которое вы хотите объявить внешним ключом",
+    "answers": [
+      "FOREIGN KEY",
+      "CHECK",
+      "DEFAULT",
+      "UNIQUE",
+      "NOT NULL"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Дана таблица Движение товара (дата, № накладной, Код товара, Количество, Цена). Выдать Стоимость поставленного товара по каждой накладной",
+    "answers": [
+      "SELECT № накладной, (Количество*Цена) FROM Движение товара",
+      "SELECT  (Количество*Цена) FROM Движение товара",
+      "SELECT № накладной, Количество, Цена FROM Движение товара",
+      "SELECT ALL FROM Движение товара",
+      "SELECT DISTINCT № накладной, DISTINCT (Количество*Цена) FROM Движение товара"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Виртуальная таблица, которая сама по себе не существует, но для пользователя выглядит таким образом, как будто она существует",
+    "answers": [
+      "Представление",
+      "Видение",
+      "Отношение",
+      "Произведение",
+      "Искусственная таблица"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Уничтожение ненужных представлений выполняется с помощью предложения",
+    "answers": [
+      "DROP VIEW",
+      "DELETE VIEW",
+      "INSERT VIEW",
+      "CREATE VIEW",
+      "MAKE VIEW"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Привилегии предоставляются с помощью предложения GRANT (предоставить), общий формат которого имеет вид",
+    "answers": [
+      "GRANT привилегии ON объект TO пользователи",
+      "GRANT TO пользователи привилегии ON объект",
+      "GRANT привилегии TO пользователи ON объект",
+      "GRANT привилегии TO пользователи",
+      "ON объект GRANT привилегии TO пользователи"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Отмена предоставления привилегий осуществляется с помощью предложения",
+    "answers": [
+      "REVOKE",
+      "REMOTE",
+      "DELETE",
+      "CANCEL",
+      "DROP"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "... включает такие агрегирующие операции, как простое суммирование значений (свертка) или расчет с использованием сложных выражений, включающих промежуточные данные",
+    "answers": [
+      "Консолидация",
+      "Агрегация",
+      "Интеграция",
+      "Срез",
+      "Вращение"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Операция, обратная консолидации",
+    "answers": [
+      "Нисходящий анализ",
+      "Восходящий анализ",
+      "Структурированный анализ",
+      "Промежуточный анализ",
+      "Начальный анализ"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "Типичный протокол тиражирования, обеспечивающий сериализуемость по критерию полной эквивалентности копий, известен под названием",
+    "answers": [
+      "ROWA",
+      "SQL Protocol",
+      "Script Protocol",
+      "RDB Protocol",
+      "ROMF"
+    ],
+    "question_images": [],
+    "answer_images": []
+  },
+  {
+    "question": "В распределенной СУБД различают следующие тип сбоев",
+    "answers": [
+      "сбой транзакции, сбой узла (системы), сбой носителя (диска), сбой коммуникационной линии",
+      "сбой узла (системы), сбой носителя (диска), сбой коммуникационной линии",
+      "сбой транзакции, сбой носителя (диска), сбой коммуникационной линии",
+      "сбой транзакции, сбой узла передачи, сбой системы, сбой коммуникационной линии, сбой",
+      "сбой транзакции, сбой диска, сбой носителя, сбой коммуникационной линии"
+    ],
+    "question_images": [],
+    "answer_images": []
+  }
+]

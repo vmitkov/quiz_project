@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>DB Quiz</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f9f9f9; margin: 0; padding: 0; }
+        .container { max-width: 700px; margin: 40px auto; background: #fff; border-radius: 8px; box-shadow: 0 2px 8px #ccc; padding: 32px; }
+        h1 { text-align: center; }
+        .question { font-size: 1.2em; margin-bottom: 16px; }
+        .variants { list-style: none; padding: 0; }
+        .variants li { margin-bottom: 10px; }
+        button { padding: 8px 20px; font-size: 1em; border-radius: 4px; border: none; background: #0078d7; color: #fff; cursor: pointer; }
+        button:disabled { background: #aaa; }
+        .result { margin-top: 24px; font-size: 1.1em; }
+        .report { margin-top: 32px; background: #f1f1f1; padding: 16px; border-radius: 6px; }
+        .img-block { margin: 10px 0; }
+        .img-block img { max-width: 100%; max-height: 200px; display: block; margin: 5px auto; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Викторина по базам данных</h1>
+    <div id="quiz-area">
+        <div id="setup">
+            <label>Сколько вопросов вы хотите пройти? (<span id="total-count"></span> всего): </label>
+            <input type="number" id="num-questions" min="1" value="10" style="width:60px;">
+            <button id="start-btn" onclick="startQuiz()" disabled>Начать</button>
+        </div>
+        <div id="question-area" style="display:none;">
+            <div class="question" id="question-text"></div>
+            <div class="img-block" id="question-images"></div>
+            <ul class="variants" id="variants-list"></ul>
+        </div>
+        <div id="result-area" style="display:none;"></div>
+    </div>
+</div>
+<script>
+let questions = [];
+let quizQuestions = [];
+let current = 0;
+let results = [];
+let numToAsk = 10;
+function shuffle(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+}
+async function loadQuestions() {
+    const response = await fetch('db_questions.json');
+    questions = await response.json();
+    document.getElementById('total-count').textContent = questions.length;
+    const startBtn = document.getElementById('start-btn');
+    startBtn.disabled = questions.length === 0;
+}
+function startQuiz() {
+    numToAsk = parseInt(document.getElementById('num-questions').value);
+    if (isNaN(numToAsk) || numToAsk < 1 || numToAsk > questions.length) {
+        alert(`Введите число от 1 до ${questions.length}.`);
+        return;
+    }
+    quizQuestions = questions.slice();
+    shuffle(quizQuestions);
+    quizQuestions = quizQuestions.slice(0, numToAsk);
+    current = 0;
+    results = [];
+    document.getElementById('setup').style.display = 'none';
+    document.getElementById('result-area').style.display = 'none';
+    document.getElementById('question-area').style.display = '';
+    showQuestion();
+}
+function showQuestion() {
+    const q = quizQuestions[current];
+    document.getElementById('question-text').textContent = `${current + 1}. ${q.question}`;
+    // Show question images
+    const imgBlock = document.getElementById('question-images');
+    imgBlock.innerHTML = '';
+    if (q.question_images && q.question_images.length) {
+        q.question_images.forEach(img => {
+            imgBlock.innerHTML += `<img src='db_images/${img}' alt='question image'>`;
+        });
+    }
+    // Show answers
+    const variantsList = document.getElementById('variants-list');
+    variantsList.innerHTML = '';
+    let variants = q.answers.map((v, i) => ({v, i}));
+    shuffle(variants);
+    variants.forEach(({v, i}, idx) => {
+        const li = document.createElement('li');
+        const btn = document.createElement('button');
+        btn.textContent = v;
+        btn.onclick = () => selectAnswer(idx, i);
+        li.appendChild(btn);
+        // Show answer images if present
+        if (q.answer_images && q.answer_images[i]) {
+            const img = document.createElement('img');
+            img.src = `db_images/${q.answer_images[i]}`;
+            img.alt = 'answer image';
+            img.style.maxWidth = '100%';
+            img.style.maxHeight = '100px';
+            li.appendChild(img);
+        }
+        variantsList.appendChild(li);
+    });
+}
+let selectedIdx = null;
+function selectAnswer(idx, origIdx) {
+    const q = quizQuestions[current];
+    selectedIdx = idx;
+    const buttons = document.querySelectorAll('#variants-list button');
+    buttons.forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === idx) {
+            btn.style.background = origIdx === 0 ? '#4caf50' : '#e53935';
+        }
+        if (origIdx === 0 && i !== idx) {
+            btn.style.background = '#4caf50';
+        }
+    });
+    results.push({
+        question: q.question,
+        your_answer: q.answers[origIdx],
+        correct_answer: q.answers[0],
+        is_correct: origIdx === 0
+    });
+    setTimeout(nextQuestion, 800);
+}
+function nextQuestion() {
+    if (selectedIdx === null) return;
+    current++;
+    selectedIdx = null;
+    if (current < quizQuestions.length) {
+        showQuestion();
+    } else {
+        showResult();
+    }
+}
+function showResult() {
+    document.getElementById('question-area').style.display = 'none';
+    let correctCount = results.filter(r => r.is_correct).length;
+    let html = `<div class='result'>Всего правильных ответов: ${correctCount} / ${results.length}</div>`;
+    html += `<div class='report'><b>Подробный отчет по неправильным ответам:</b><br>`;
+    let wrongs = results.filter(r => !r.is_correct);
+    if (wrongs.length === 0) {
+        html += 'Вы правильно ответили на все вопросы!';
+    } else {
+        wrongs.forEach((r, i) => {
+            html += `${i+1}. ${r.question}<br>   Ваш ответ: ${r.your_answer}<br>   Правильный ответ: ${r.correct_answer}<br><br>`;
+        });
+    }
+    html += '</div>';
+    document.getElementById('result-area').innerHTML = html;
+    document.getElementById('result-area').style.display = '';
+    document.getElementById('setup').style.display = '';
+}
+window.addEventListener('DOMContentLoaded', loadQuestions);
+</script>
+</body>
+</html>
