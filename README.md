@@ -2,108 +2,94 @@
 
 # Quiz Project
 
-This project is a quiz system that works both as a Python console application and as a web-based JavaScript app.
+This project contains multiple quiz modes:
+- Console quiz (Python) from `.txt` files
+- Web quiz from `.txt` files
+- DB web quiz with images (`db_questions.json` + `db_images/`)
+- OOP web quiz with images (`oop_questions.json` + `oop_images/`)
 
 ## Features
-- Store questions and answers in one or more `.txt` files (e.g., `kaz-questions.txt`, `web-questions.txt`)
-- Python script (`quiz_script.py`) for command-line quizzes
-- Web version (`quiz.html`) for browser-based quizzes
-- Both versions support:
-  - Randomized questions and answer order
-  - Limiting the number of questions per session
-  - Detailed report of wrong answers
-  - Russian-language prompts and interface
-  - File selection for the question set
-  - Support for escaping the `|` symbol in questions and answers (use `\|` for a literal pipe)
+- Random question order
+- Random answer order
+- Configurable number of questions per session
+- Detailed report of wrong answers
+- Russian-language interface
+- Support for escaped separators in `.txt` format (`\|` for literal `|`)
 
 ## File Structure
 
 ```
 quiz_project/
-├── kaz-questions.txt         # Quiz questions and answers (UTF-8, pipe-separated)
-├── web-questions.txt         # Alternative or additional question set
-├── quiz_script.py            # Python quiz script
-├── quiz.html                 # Web-based quiz app (open in browser)
-├── quiz_loader.js            # JS module to load questions for the web app
-├── db-questions.docx         # DOCX file with questions, answers, and images
-├── docx_quiz_parser.py       # Python script to extract questions/images from DOCX
-├── db_questions.json         # JSON generated from DOCX for image-based quiz
-├── db_images/                # Folder with images extracted from DOCX
-├── db_quiz.html              # Web-based quiz app for DOCX/image quizzes
+├── kaz-questions.txt         # Plain-text quiz set
+├── web-questions.txt         # Plain-text quiz set
+├── quiz_script.py            # Console quiz app
+├── quiz.html                 # Web quiz for .txt files
+├── quiz_loader.js            # .txt loader for quiz.html
+├── db-questions.docx         # Source DOCX for DB questions
+├── docx_quiz_parser.py       # DOCX -> JSON/images parser
+├── db_questions.json         # DB quiz questions
+├── db_images/                # DB quiz images
+├── db_quiz.html              # DB web quiz page
+├── oop_questions.json        # OOP quiz questions
+├── oop_images/               # OOP quiz images
+├── oop_quiz.html             # OOP web quiz page
+├── import_docx_questions.py  # Helper importer for merging DOCX questions
+└── split_oop_volume.py       # One-time splitter (DB volume -> OOP volume)
 ```
 
 ## Usage
 
-### Python Version
-1. Make sure you have Python 3 installed.
-2. Run the script:
-   ```
-   python quiz_script.py
-   ```
-3. Select the file with questions and enter how many questions you want to answer when prompted (all prompts are in Russian).
+### 1) Console quiz (.txt)
+Run:
+```
+python quiz_script.py
+```
+Then select a `.txt` file and number of questions.
 
+### 2) Web quiz (.txt)
+Start local server:
+```
+python -m http.server 8000
+```
+Open:
+- http://localhost:8000/quiz.html
 
-### Web Version
-#### Recommended: Use a Local Web Server
-Browsers block file access for security. To use the web version:
+### 3) DB web quiz (JSON + images)
+Open:
+- http://localhost:8000/db_quiz.html
 
-- **Option 1: Python built-in server**
-  ```
-  python -m http.server 8000
-  ```
-  Then open [http://localhost:8000/quiz.html](http://localhost:8000/quiz.html) or [http://localhost:8000/db_quiz.html](http://localhost:8000/db_quiz.html) in Chrome or another browser.
+### 4) OOP web quiz (JSON + images)
+Open:
+- http://localhost:8000/oop_quiz.html
 
-- **Option 2: VS Code Live Server**
-  1. Install the "Live Server" extension in VS Code.
-  2. Right-click `quiz.html` or `db_quiz.html` and select "Open with Live Server".
+## Question Formats
 
-#### Direct File Opening (Not Recommended)
-Opening HTML files directly (file://) will not work due to browser security restrictions.
-
-## DOCX/Image Quiz Workflow
-
-To use questions and answers with images (from a Word file):
-
-1. Place your questions, answers, and images in `db-questions.docx` using the following tags:
-   - `<question>` before each question
-   - `<variant>` before each answer
-   - Place images immediately after the question or answer they belong to
-2. Run the parser to extract questions and images:
-   ```
-   python docx_quiz_parser.py
-   ```
-   This will generate `db_questions.json` and a `db_images/` folder.
-3. Start a local web server (see above).
-4. Open `db_quiz.html` in your browser to take the quiz with images.
-
-
-## Question File Formats
-
-### Plain Text Format
-Each line in a questions file (e.g., `questions.txt`):
+### Plain text format
+One line per question:
 ```
 Question text|variant1;variant2;variant3;variant4;variant5|correct_index
 ```
-- `correct_index` is zero-based (0 = first variant is correct)
-- To include a literal `|` in a question or answer, use `\|`.
-- Example:
-  ```
-  Choose the correct conjunction.|either;although;let;so;therefore|0
-  ```
+- `correct_index` is zero-based (`0` means first answer is correct)
+- Use `\|` for literal `|` inside text
 
-### DOCX Format (for images)
-- Use `<question>` before each question and `<variant>` before each answer in the Word file.
-- Place images immediately after the question or answer they belong to.
-- Run `python docx_quiz_parser.py` to generate the JSON and images for the web quiz.
+### DOCX format
+Use tags in the Word file:
+- `<question>` before each question
+- `<variant>` before each answer
+- Put related images immediately after question/answer blocks
 
-## Adding Questions
-- Add new questions to `questions.txt` in the same format.
-- Both the Python and web versions will use the updated file automatically.
-
+## DOCX Workflow (image quizzes)
+1. Put content in `db-questions.docx` (or another DOCX in same tag format).
+2. Parse with:
+   ```
+   python docx_quiz_parser.py
+   ```
+3. Use generated JSON/images in the web quiz pages.
 
 ## Troubleshooting
-- If the web version doesn't load questions, make sure you are using a local web server.
-- If you see errors in the console, check that the relevant files (`questions.txt`, `db_questions.json`, `db_images/`) are in the same directory as the HTML file.
+- Use a local server (not `file://`) for web pages.
+- If images are missing, verify JSON image names match files in the corresponding image folder.
+- If quiz doesn’t load, check browser console and confirm JSON path is correct.
 
 ## License
 MIT
